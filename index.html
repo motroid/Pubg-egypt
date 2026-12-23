@@ -17,6 +17,21 @@ header{border-bottom:1px solid #ffffff14;background:#0d100edb;position:sticky;to
 footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;text-align:center}.disclaimer{color:#d7c18e}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:40px}.hero-art{min-height:190px}.coin{width:125px;height:125px}.packages{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.steps{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
 @media(max-width:420px){.packages{grid-template-columns:1fr 1fr;gap:9px}.pkg{padding:14px}.pkg .uc{font-size:24px}}
+
+:root{--bg:#080b12;--panel:#111827;--panel2:#192438;--gold:#f5b82e;--gold2:#ffe08a;--muted:#aab5c7;--text:#f8fafc;--line:#2a3850}
+body{background:radial-gradient(ellipse at 12% 8%,#243b63 0,transparent 34%),radial-gradient(ellipse at 90% 30%,#4a3512 0,transparent 30%),#080b12}
+header{background:#080b12ef;border-bottom-color:#ffffff20}
+.hero{padding-top:76px}.hero-art{background:radial-gradient(circle at 50% 45%,#4b3a19,#17243a 62%,#101827);border-color:#f5b82e55;box-shadow:inset 0 0 70px #f5b82e12,0 22px 60px #0007}
+.coin{border:5px solid #fff0bd;box-shadow:0 0 0 9px #f5b82e22,0 18px 65px #f5b82e55,inset 0 0 0 5px #bd8424}
+.pkg{min-height:145px;background:linear-gradient(145deg,#1c2b43,#111827 75%);border-color:#34435b;box-shadow:0 8px 24px #0003}
+.pkg:hover,.pkg.active{border-color:#f5b82e;box-shadow:0 12px 32px #f5b82e20;transform:translateY(-4px)}
+.pkg .price{color:#ffe08a;font-size:17px}.tag{background:#f5b82e;color:#211606;font-weight:900}
+.order{background:linear-gradient(145deg,#172338,#101722);border-color:#3b4a63;box-shadow:0 18px 50px #0005}
+input,select{background:#0a101b;border-color:#35445d}.pay{background:#0a101b;border-color:#35445d}
+.submit{background:linear-gradient(100deg,#f2ad21,#ffe08a);box-shadow:0 9px 24px #e6a72c35;transition:.2s}
+.submit:hover{transform:translateY(-2px);box-shadow:0 12px 28px #e6a72c55}
+.step{background:linear-gradient(145deg,#18263b,#111827);border-color:#34435b}
+@media(max-width:720px){.hero{padding-top:44px}}
 </style>
 </head>
 <body>
@@ -35,16 +50,15 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <label class="pay"><input type="radio" name="payment" value="InstaPay"> InstaPay</label>
 <label class="pay"><input type="radio" name="payment" value="الاتفاق مع الدعم"> طريقة أخرى / أتفق مع الدعم</label>
 </div></div>
-</div><button class="submit" type="submit">تجهيز تفاصيل الطلب</button><div class="notice">تنبيه: الموقع حاليًا واجهة تجريبية لتجميع تفاصيل الطلب فقط. لا ترسل أي أموال قبل التأكد من بيانات الدفع الرسمية والتواصل مع البائع.</div><div class="result" id="result" role="status"></div></form></section>
-<section><div class="section-head"><h2>طريقة الطلب</h2></div><div class="steps"><div class="step"><b>01</b><p>اختار عدد الشدات المناسب ليك.</p></div><div class="step"><b>02</b><p>اكتب Player ID ورقم التواصل وحدد وسيلة الدفع.</p></div><div class="step"><b>03</b><p>انسخ تفاصيل الطلب وابعثها للدعم بعد تفعيل وسيلة التواصل الرسمية.</p></div></div></section>
+</div><button class="submit" type="submit">إرسال الطلب عبر واتساب</button><div class="notice">سيتم فتح واتساب برسالة الطلب جاهزة. راجع البيانات واضغط إرسال لإتمام الطلب. لا تحول أموالًا قبل التأكد من بيانات الدفع الرسمية.</div><div class="result" id="result" role="status"></div></form></section>
+<section><div class="section-head"><h2>طريقة الطلب</h2></div><div class="steps"><div class="step"><b>01</b><p>اختار عدد الشدات المناسب ليك.</p></div><div class="step"><b>02</b><p>اكتب Player ID ورقم التواصل وحدد وسيلة الدفع.</p></div><div class="step"><b>03</b><p>اضغط إرسال الطلب وسيتم فتح واتساب بالبيانات جاهزة للمراجعة والإرسال.</p></div></div></section>
 </main>
 <footer><div class="wrap">© <span id="year"></span> UC Zone Egypt — متجر مستقل. غير تابع رسميًا لشركة PUBG أو KRAFTON.</div></footer>
 <script>
 const packs=[{uc:60,label:"60 UC",price:50.99},{uc:325,label:"300 + 25 UC",price:254.99},{uc:660,label:"600 + 60 UC",price:509.99,tag:"الأكثر طلبًا"},{uc:1800,label:"1500 + 300 UC",price:1274.99},{uc:3850,label:"3000 + 850 UC",price:2549.99},{uc:8100,label:"6000 + 2100 UC",price:5099.99}];
 const list=document.getElementById('packages'),select=document.getElementById('package');let chosen='';
-packs.forEach((p,i)=>{const option=document.createElement('option');option.value=p.label;option.textContent=p.label+' — '+p.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' جنيه';select.appendChild(option);const card=document.createElement('button');card.type='button';card.className='pkg';card.innerHTML=(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'<div class="uc">'+p.uc.toLocaleString('en-US')+' UC</div><div class="unit">باقة شدات ببجي</div><div class="price">السعر عند التأكيد</div>';card.addEventListener('click',()=>{document.querySelectorAll('.pkg').forEach(x=>x.classList.remove('active'));card.classList.add('active');select.selectedIndex=i+1;chosen=p.label;document.getElementById('order').scrollIntoView({behavior:'smooth'});});list.appendChild(card)});
+packs.forEach((p,i)=>{const option=document.createElement('option');option.value=p.label;option.textContent=p.label+' — '+p.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' جنيه';select.appendChild(option);const card=document.createElement('button');card.type='button';card.className='pkg';card.innerHTML=(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'<div class="uc">'+p.uc.toLocaleString('en-US')+' UC</div><div class="unit">باقة شدات ببجي</div><div class="price">${p.price.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})} جنيه مصري</div>';card.addEventListener('click',()=>{document.querySelectorAll('.pkg').forEach(x=>x.classList.remove('active'));card.classList.add('active');select.selectedIndex=i+1;chosen=p.label;document.getElementById('order').scrollIntoView({behavior:'smooth'});});list.appendChild(card)});
 document.getElementById('year').textContent=new Date().getFullYear();
 const WHATSAPP_NUMBER='201044918508';
-document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const payment=f.querySelector('input[name="payment"]:checked').value;const data=['طلب شحن PUBG Mobile - UC Zone Egypt','Player ID: '+document.getElementById('player').value,'اسم اللاعب: '+(document.getElementById('nickname').value||'غير محدد'),'الباقة: '+select.value,'السعر: '+packs.find(p=>p.label===select.value).price.toFixed(2)+' جنيه مصري','رقم التواصل: '+document.getElementById('phone').value,'طريقة الدفع المفضلة: '+payment].join('\n');const box=document.getElementById('result');box.style.display='block';box.textContent=data+'\n\nتم تجهيز تفاصيل الطلب. انسخها واحتفظ بها لحين تفعيل وسيلة تواصل المتجر.';try{await navigator.clipboard.writeText(data);box.textContent+='\n\n✓ تم نسخ التفاصيل إلى الحافظة.'}catch(_){box.textContent+='\n\nيمكنك تحديد النص ونسخه يدويًا.'}const wa=document.createElement('a');wa.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(data);wa.target='_blank';wa.rel='noopener';wa.textContent='إرسال الطلب على واتساب';wa.style.cssText='display:block;text-align:center;margin-top:14px;padding:13px;border-radius:10px;background:#25D366;color:#062b13;font-weight:900;text-decoration:none';box.appendChild(wa)});;
-</script>
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;if(!select.value){select.focus();return}const payment=f.querySelector('input[name="payment"]:checked').value;const chosenPack=packs.find(p=>p.label===select.value);const data=['طلب شحن PUBG Mobile - UC Zone Egypt','Player ID: '+document.getElementById('player').value,'اسم اللاعب: '+(document.getElementById('nickname').value||'غير محدد'),'الباقة: '+select.value,'السعر: '+chosenPack.price.toFixed(2)+' جنيه مصري','رقم التواصل: '+document.getElementById('phone').value,'طريقة الدفع المفضلة: '+payment].join('\\n');document.getElementById('result').style.display='block';document.getElementById('result').textContent='جاري فتح واتساب مع تفاصيل طلبك...';window.location.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(data)});\n</script>
 </body></html>
